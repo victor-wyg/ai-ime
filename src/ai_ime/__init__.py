@@ -4,6 +4,6 @@ from __future__ import annotations
 
 __all__ = ["__version__", "APP_BUNDLE_ID", "APP_DISPLAY_NAME"]
 
-__version__ = "2.0.3"
+__version__ = "2.0.4"
 APP_BUNDLE_ID = "com.victor.ai-ime"
 APP_DISPLAY_NAME = "AI语音输入法"

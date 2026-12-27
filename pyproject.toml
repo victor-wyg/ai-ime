@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-ime"
-version = "2.0.3"
+version = "2.0.4"
 description = "macOS Native AI Voice Input Method Client (Local HTTP ASR + Non-Conversational LLM Polish + Zero-Backspace Atomic Paste)"
 readme = "README.md"
 requires-python = ">=3.11"
