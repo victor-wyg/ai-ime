@@ -136,9 +136,9 @@ def probe_local_environment(
     if not asr_valid:
         msg = f"语音服务地址无效：{asr_err}"
     elif asr_err == "auth_failed":
-        msg = "语音服务口令不匹配"
+        msg = "语音服务 API Key 不匹配"
     elif llm_err == "auth_failed" and polish_configured:
-        msg = "润色服务口令不匹配"
+        msg = "润色服务 API Key 不匹配"
     elif not llm_valid and polish_configured:
         msg = f"润色服务地址无效：{llm_err}"
     elif asr_ok and not polish_configured:
@@ -351,7 +351,7 @@ class LocalASRPipeline(SpeechEngine):
         except Exception as exc:
             resp_obj = getattr(exc, "response", None)
             if getattr(resp_obj, "status_code", None) in (401, 403):
-                raise ASRServiceUnavailableError("语音服务口令不匹配") from exc
+                raise ASRServiceUnavailableError("语音服务 API Key 不匹配") from exc
             raise ASRServiceUnavailableError("未连接语音识别服务") from exc
 
         asr_ms = (time.perf_counter() - t_asr_start) * 1000.0

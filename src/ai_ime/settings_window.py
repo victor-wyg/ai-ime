@@ -407,7 +407,7 @@ class SettingsWindowController:
         self._controls["asr_status_badge"] = asr_badge
 
         add_top_label(card_asr, "服务地址", 18.0, 206.0, w=280.0)
-        add_top_label(card_asr, "访问口令", 308.0, 206.0, w=98.0)
+        add_top_label(card_asr, "API Key", 308.0, 206.0, w=98.0)
 
         asr_url_field = NSTextField.alloc().initWithFrame_(NSMakeRect(18.0, 178.0, 280.0, 24.0))
         asr_url_field.setPlaceholderString_("http://127.0.0.1:8765/v1")
@@ -696,9 +696,9 @@ class SettingsWindowController:
             self._controls["asr_status_badge"].setAttributedTitle_(
                 _make_inline_badge_attr(f"● 已连接{ms_txt}  ↻", green)
             )
-        elif "口令" in report.detail_message:
+        elif "API Key" in report.detail_message:
             self._controls["asr_status_badge"].setAttributedTitle_(
-                _make_inline_badge_attr("● 口令不匹配  ↻", red)
+                _make_inline_badge_attr("● API Key 不匹配  ↻", red)
             )
         else:
             self._controls["asr_status_badge"].setAttributedTitle_(
